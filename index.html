@@ -62,11 +62,34 @@
 </div>
 <!--- FOR autocapitilize: right so autocapitilize and for cannot be used alone, so i relegated it to making a incredibly nuanced form that lets you type in whatever hoping its based off dnd, it has no functionality outside being able to have text input, autocapitilize should work if you were on mobile or using a virtual keyboard. -->
 
+
+<!--- project4 code for loading data from data.json -->
+<button id="load-data" type="button">Load data</button>
+<p id="data-output"></p>
+
+
 <!--- FOR for: self-explanatory, the for is assigning whatever i put there to the sheet, so 'for="character-class" is specifically the id that it's connected to.-->
 <div class="logo">
 <img src="WebsiteImages/dndlogo.png" fetchpriority="low" alt="The Logo" width="75px" height="75px">
 <!--- FOR fetchpriority: hence why the footer image (the dnd dice) and my character art was low priority since it saves on performance, because i didn't care when or how fast it was loaded onto the page, i wanted the banner preloaded first, espescially the banner. -->
 </div>
 <footer class="copyRight"> <b>GaibovS All Rights Reserved CIT384</b></footer>
+
+<script>
+  // When the button is clicked, run this function
+document.querySelector('#load-data').addEventListener('click', async () => {
+  const output = document.querySelector('#data-output');
+
+  try {
+    const response = await fetch('data.json'); // ask the server for the file
+    const data = await response.json();        // turn the JSON text into a JavaScript object
+    output.textContent = data.message;         // show the message on the page
+  } catch (error) {
+    // If anything goes wrong (file missing, network down), show this instead
+    output.textContent = 'Sorry, the data could not be loaded.';
+  }
+});
+</script>
+</body>
 </body>
 </html>

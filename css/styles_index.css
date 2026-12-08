@@ -65,5 +65,10 @@ body {
   border: 10px solid #69150c;
   object-fit: cover;
 }
+
+#load-data {
+	font-size: 18px;
+	padding:12px 24px;
+}
 /* specifically for the banner, border is ten pixels of solid hexcode. */
 /* the object-fit 'covers' the background. height is 240 pixels tall, 100% of its width is showing and its displayed as a single block */
