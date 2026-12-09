@@ -1,6 +1,12 @@
 * {
 	font-family: Avenir Next, Arial, Verdana, sans-serif;
 	/* if its not h1, h2, h3, i, p, copyright, border, center, logo, or otherwise it'll default the font-style to this */
+	box-sizing: border-box;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
 }
 
 h1 {
@@ -42,9 +48,13 @@ p {
 }
 
 body {
+/* this is my 'container' */
 		background-repeat:repeat-x;
 		background-size: 1000px 240px;
 		background-color: #C22515;
+		width: 90%;
+		max-width: 960px;
+		margin: 0 auto;
 		div.center 
 		{
 			text-align: center;
